@@ -1,0 +1,502 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>龔怡心｜AI 創造營</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #fff8f5;
+      color: #5f5552;
+      line-height: 1.8;
+    }
+
+    /* 導覽列 */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 16px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 248, 245, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid #f5ded8;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #d9898f;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #766967;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #d9898f;
+    }
+
+    /* 首頁 */
+    .hero {
+      min-height: 100vh;
+      padding: 130px 8% 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      background: #fbdedb;
+      border-radius: 50%;
+      top: -150px;
+      left: -100px;
+      opacity: 0.55;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      background: #e5e8f9;
+      border-radius: 50%;
+      bottom: -120px;
+      right: -80px;
+      opacity: 0.7;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hello {
+      display: inline-block;
+      padding: 7px 18px;
+      background: white;
+      border-radius: 30px;
+      color: #d9898f;
+      box-shadow: 0 5px 20px rgba(180, 130, 130, 0.12);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      color: #625654;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      color: #d9898f;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: #817471;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 28px;
+      background: #d9898f;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      box-shadow: 0 8px 20px rgba(217, 137, 143, 0.25);
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(217, 137, 143, 0.35);
+    }
+
+    /* 共用區塊 */
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: #625654;
+    }
+
+    .section-title p {
+      color: #a0918e;
+    }
+
+    /* 關於我 */
+    .about {
+      background: #fff;
+    }
+
+    .about-container {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 240px;
+      height: 240px;
+      margin: auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f8d8d6, #e6e7f8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      box-shadow: 0 15px 40px rgba(180, 140, 140, 0.15);
+    }
+
+    .about-text h3 {
+      font-size: 28px;
+      color: #d9898f;
+      margin-bottom: 15px;
+    }
+
+    .about-text p {
+      margin-bottom: 15px;
+    }
+
+    /* 興趣卡片 */
+    .cards {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(160, 130, 130, 0.09);
+      border: 1px solid #f8e9e6;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+    }
+
+    .card-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: #6d5c59;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #968784;
+    }
+
+    /* AI 創造營 */
+    .camp {
+      background: linear-gradient(135deg, #fff0ed, #f2f1fc);
+    }
+
+    .camp-box {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 45px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(160, 130, 130, 0.1);
+    }
+
+    .camp-box h3 {
+      font-size: 30px;
+      color: #d9898f;
+      margin-bottom: 15px;
+    }
+
+    .tags {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 7px 16px;
+      background: #fff;
+      color: #9a7477;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    /* 聯絡 */
+    .contact {
+      background: #fff;
+      text-align: center;
+    }
+
+    .contact-box {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .contact-box p {
+      margin-bottom: 25px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #f9e9e6;
+      color: #927b77;
+      font-size: 14px;
+    }
+
+    /* 手機版 */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 5%;
+      }
+
+      nav ul {
+        gap: 12px;
+        font-size: 13px;
+      }
+
+      .about-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 70px 6%;
+      }
+
+      .camp-box {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 導覽列 -->
+  <nav>
+    <div class="logo">🌷 Yi-Hsin</div>
+
+    <ul>
+      <li><a href="#about">關於我</a></li>
+      <li><a href="#interests">我的興趣</a></li>
+      <li><a href="#ai">AI 創造營</a></li>
+      <li><a href="#contact">聯絡我</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- 首頁 -->
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="hello">✨ Hello, I'm Yi-Hsin!</div>
+
+      <h1>嗨，我是<span>龔怡心</span> 🌷</h1>
+
+      <p>
+        一個喜歡探索新事物、<br>
+        正在 AI 創造營裡發揮創意的女孩。
+      </p>
+
+      <a href="#about" class="button">認識我 →</a>
+
+    </div>
+  </header>
+
+
+  <!-- 關於我 -->
+  <section id="about" class="about">
+
+    <div class="section-title">
+      <h2>🌸 關於我</h2>
+      <p>一點點關於龔怡心的介紹</p>
+    </div>
+
+    <div class="about-container">
+
+      <div class="avatar">
+        🐰
+      </div>
+
+      <div class="about-text">
+        <h3>Nice to meet you!</h3>
+
+        <p>
+          大家好，我是龔怡心！
+          目前正在參加 AI 創造營，開始探索人工智慧與創意之間有趣的可能性。
+        </p>
+
+        <p>
+          我喜歡把腦中的想法變成實際的作品，
+          也期待透過 AI 學習更多新工具，讓創意可以被看見。
+        </p>
+
+        <p>
+          🌱 正在學習　｜　💡 喜歡創意　｜　🤖 探索 AI
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- 興趣 -->
+  <section id="interests">
+
+    <div class="section-title">
+      <h2>💗 我的興趣</h2>
+      <p>生活裡讓我感到開心的小事情</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>探索 AI</h3>
+        <p>
+          喜歡嘗試新的 AI 工具，
+          看看科技可以創造出什麼有趣的東西。
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>發揮創意</h3>
+        <p>
+          喜歡設計、創作，
+          把腦中的小想法變成作品。
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌱</div>
+        <h3>持續學習</h3>
+        <p>
+          保持好奇心，
+          一點一點學習新的知識與技能。
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- AI 創造營 -->
+  <section id="ai" class="camp">
+
+    <div class="section-title">
+      <h2>🤖 AI 創造營</h2>
+      <p>My AI Creation Journey</p>
+    </div>
+
+    <div class="camp-box">
+
+      <h3>把想法，變成作品 ✨</h3>
+
+      <p>
+        在 AI 創造營中，我正在學習如何運用 AI
+        發揮創意、解決問題，並把自己的想法一步步實現。
+      </p>
+
+      <div class="tags">
+        <span class="tag">🤖 Artificial Intelligence</span>
+        <span class="tag">💡 Creative Thinking</span>
+        <span class="tag">🎨 Design</span>
+        <span class="tag">🌱 Learning</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 聯絡 -->
+  <section id="contact" class="contact">
+
+    <div class="section-title">
+      <h2>💌 聯絡我</h2>
+      <p>很高興認識你！</p>
+    </div>
+
+    <div class="contact-box">
+
+      <p>
+        如果你也喜歡 AI、創意和有趣的新事物，
+        歡迎和我交流！🌷
+      </p>
+
+      <a href="mailto:your-email@example.com" class="button">
+        ✉️ 寫信給我
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+    © 2026 龔怡心 · Made with 💗 & AI
+  </footer>
+
+</body>
+</html>
+```
